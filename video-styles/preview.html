@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><title>Video Style Gallery · 36 Themes</title>
+<style>
+:root{
+  --bg:#0f0f13;--surface:#1a1a22;--border:rgba(255,255,255,.08);
+  --text:#e0e0e8;--text2:#8888a0;--accent:#7aa2f7;
+  font-family:'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;padding:20px 28px 100px;background:var(--bg);color:var(--text);
+  -webkit-font-smoothing:antialiased;
+}
+h1{font-size:28px;font-weight:800;margin:0 0 4px;letter-spacing:-.02em}
+h2{font-size:15px;font-weight:600;color:var(--accent);margin:0 0 10px;text-transform:uppercase;letter-spacing:.08em}
+.intro{color:var(--text2);font-size:14px;margin-bottom:24px;line-height:1.6}
+.category{margin-bottom:32px}
+
+/* Nav */
+.nav{
+  position:sticky;top:0;z-index:100;display:flex;gap:6px;flex-wrap:wrap;
+  padding:10px 0;margin-bottom:20px;background:var(--bg);
+}
+.nav-btn{
+  padding:6px 14px;border-radius:8px;border:1px solid var(--border);
+  background:var(--surface);color:var(--text2);cursor:pointer;
+  font-size:12px;font-weight:600;font-family:inherit;
+}
+.nav-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+
+.card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:12px;overflow:hidden;cursor:pointer;
+  transition:border-color .15s;
+}
+.card:hover{border-color:var(--accent)}
+.card.active{border-color:var(--accent);box-shadow:0 0 16px rgba(122,162,247,.12)}
+.card-preview{
+  height:120px;display:flex;align-items:center;justify-content:center;
+  font-size:22px;font-weight:800;letter-spacing:-.02em;position:relative;
+  overflow:hidden;padding:0 16px;text-align:center;
+}
+.card-info{padding:10px 14px}
+.card-name{font-size:14px;font-weight:700;margin-bottom:3px}
+.card-vibe{font-size:12px;color:var(--text2);line-height:1.4}
+
+/* Preview mini-backgrounds */
+.pv-tokyo-night{background:linear-gradient(135deg,#1a1b26,#24283b);color:#c0caf5}
+.pv-cyberpunk-neon{background:#0a0a0a;color:#00ff88;text-shadow:0 0 12px #00ff8840}
+.pv-nord{background:linear-gradient(135deg,#2e3440,#3b4252);color:#eceff4}
+.pv-dracula{background:linear-gradient(135deg,#282a36,#44475a);color:#f8f8f2}
+.pv-catppuccin-mocha{background:linear-gradient(135deg,#1e1e2e,#313244);color:#cba6f7}
+.pv-rose-pine{background:linear-gradient(135deg,#191724,#26233a);color:#ebbcba}
+.pv-gruvbox-dark{background:linear-gradient(135deg,#282828,#3c3836);color:#ebdbb2}
+.pv-terminal-green{background:#0c0c0c;color:#33ff33;font-family:'JetBrains Mono',monospace;text-shadow:0 0 8px #33ff3360}
+.pv-vaporwave{background:linear-gradient(135deg,#1a1a4e,#6b2fa0,#ff6ec7);color:#fff;text-shadow:0 0 20px #ff6ec780}
+.pv-retro-tv{background:#1a1a1a;color:#ffcc00;text-shadow:0 0 8px #ffcc0060;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.02) 0 2px,transparent 2px 4px)}
+.pv-y2k-chrome{background:linear-gradient(135deg,#e8e8e8,#c0c0c0,#a0a0a0);color:#1a1a2e}
+.pv-minimal-white{background:#fff;color:#111}
+.pv-corporate-clean{background:linear-gradient(135deg,#f5f7fa,#eef1f6);color:#0a2540}
+.pv-xiaohongshu-white{background:linear-gradient(135deg,#fffbf8,#fff5f0);color:#5c3d2e}
+.pv-magazine-bold{background:#fff;color:#000;font-size:28px;font-weight:900}
+.pv-swiss-grid{background:#fafafa;color:#1a1a1a;font-family:'Helvetica Neue',sans-serif}
+.pv-editorial-serif{background:#faf8f5;color:#2c1810;font-family:'Georgia','Noto Serif SC',serif}
+.pv-soft-pastel{background:linear-gradient(135deg,#fef6fb,#f0f4ff,#f6fef6);color:#6b5b7b}
+.pv-sharp-mono{background:#fff;color:#000;font-weight:300;letter-spacing:.05em}
+.pv-arctic-cool{background:linear-gradient(135deg,#e8f4f8,#d0e8f0);color:#2c5f7c}
+.pv-sunset-warm{background:linear-gradient(135deg,#fff5f0,#ffe8d6);color:#8b4513}
+.pv-solarized-light{background:#fdf6e3;color:#657b83}
+.pv-catppuccin-latte{background:#eff1f5;color:#8839ef}
+.pv-japanese-minimal{background:#f7f3ee;color:#4a3728;font-family:'Noto Serif SC','YuMincho',serif}
+.pv-academic-paper{background:#fcfcfc;color:#1a1a1a;border:1px solid #ddd}
+.pv-news-broadcast{background:linear-gradient(135deg,#1a1a2e,#16213e);color:#e94560;font-weight:900}
+.pv-neo-brutalism{background:#ffeb3b;color:#000;border:4px solid #000;box-shadow:6px 6px 0 #000;font-weight:900}
+.pv-blueprint{background:#1a3a5c;color:#4fc3f7;background-image:linear-gradient(rgba(79,195,247,.08) 1px,transparent 1px);background-size:100% 24px}
+.pv-glassmorphism{background:linear-gradient(135deg,#667eea,#764ba2);color:#fff}
+.pv-aurora{background:linear-gradient(135deg,#0c1445,#1a237e,#4a148c,#880e4f);color:#fff}
+.pv-engineering-whiteprint{background:#fff;color:#0a1e46;background-image:linear-gradient(rgba(10,30,70,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(10,30,70,.06) 1px,transparent 1px);background-size:36px 36px}
+.pv-memphis-pop{background:linear-gradient(135deg,#ff6b6b,#feca57,#48dbfb);color:#2c3e50;font-weight:900}
+.pv-rainbow-gradient{background:linear-gradient(135deg,#ff0080,#ff8c00,#40e0d0,#7928ca);color:#fff}
+.pv-bauhaus{background:#e63946;color:#f1faee;font-family:'Futura','Helvetica',sans-serif;font-weight:700}
+.pv-midcentury{background:#f4a261;color:#264653;font-weight:700}
+.pv-pitch-deck-vc{background:#fff;color:#0070f3;font-weight:800;font-size:28px}
+
+.select-bar{
+  position:fixed;bottom:0;left:0;right:0;
+  background:var(--surface);border-top:1px solid var(--border);
+  padding:10px 28px;display:none;align-items:center;justify-content:space-between;
+  z-index:100;
+}
+.select-bar.show{display:flex}
+.select-btn{
+  padding:10px 24px;border-radius:10px;border:none;background:var(--accent);
+  color:#fff;font-size:14px;font-weight:700;cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<h1>🎨 Video Style Gallery</h1>
+<p class="intro">36 个主题 · 5 大分类。从 html-ppt-skill 全量导入，覆盖暗色/浅色/复古/商务/个性全部方向。</p>
+
+<nav class="nav">
+  <a href="#dark-tech" class="nav-btn">暗色·科技/赛博</a>
+  <a href="#dark-classic" class="nav-btn">暗色·经典/复古</a>
+  <a href="#light-biz" class="nav-btn">浅色·商务/专业</a>
+  <a href="#light-creative" class="nav-btn">浅色·创意/生活</a>
+  <a href="#special" class="nav-btn">特殊·个性/实验</a>
+</nav>
+
+<div id="gallery"></div>
+
+<div class="select-bar" id="selBar">
+  <div>已选：<strong id="selName" style="color:var(--accent)">—</strong></div>
+  <button class="select-btn" onclick="confirmSelection()">确认此风格</button>
+</div>
+
+<script>
+const themes = {
+  'dark-tech': {
+    label:'暗色·科技/赛博',
+    items:[
+      {id:'tokyo-night',name:'Tokyo Night',vibe:'蓝紫渐变·科技锐利·未来感'},
+      {id:'cyberpunk-neon',name:'Cyberpunk Neon',vibe:'霓虹灯管·赛博朋克·夜城'},
+      {id:'nord',name:'Nord',vibe:'冰蓝冷峻·北欧极简·克制'},
+      {id:'dracula',name:'Dracula',vibe:'暗紫经典·开发者最爱'},
+      {id:'catppuccin-mocha',name:'Catppuccin Mocha',vibe:'粉紫暖调·柔和暗色'},
+      {id:'rose-pine',name:'Rose Pine',vibe:'玫瑰粉棕·温润暗调'},
+      {id:'news-broadcast',name:'News Broadcast',vibe:'新闻红黑·紧迫感·头条'},
+    ]
+  },
+  'dark-classic': {
+    label:'暗色·经典/复古',
+    items:[
+      {id:'gruvbox-dark',name:'Gruvbox Dark',vibe:'暖棕暗色·复古终端·怀旧'},
+      {id:'terminal-green',name:'Terminal Green',vibe:'黑底绿字·命令行·极客'},
+      {id:'vaporwave',name:'Vaporwave',vibe:'紫粉渐变·80年代·蒸汽波'},
+      {id:'retro-tv',name:'Retro TV',vibe:'黄字黑底·CRT扫描线·老电视'},
+      {id:'y2k-chrome',name:'Y2K Chrome',vibe:'银灰金属·千禧年·镀铬'},
+    ]
+  },
+  'light-biz': {
+    label:'浅色·商务/专业',
+    items:[
+      {id:'corporate-clean',name:'Corporate Clean',vibe:'白底蓝字·大厂范儿·规矩'},
+      {id:'swiss-grid',name:'Swiss Grid',vibe:'瑞士网格·秩序美学·极简'},
+      {id:'academic-paper',name:'Academic Paper',vibe:'学术论文·白纸黑字·严谨'},
+      {id:'pitch-deck-vc',name:'Pitch Deck VC',vibe:'融资路演·渐变蓝紫·锐利'},
+      {id:'engineering-whiteprint',name:'Engineering Whiteprint',vibe:'工程白图·蓝线网格·技术'},
+      {id:'sharp-mono',name:'Sharp Mono',vibe:'锐利黑白·无衬线·极简'},
+      {id:'minimal-white',name:'Minimal White',vibe:'纯白极简·安全稳妥'},
+      {id:'solarized-light',name:'Solarized Light',vibe:'暖黄底·护眼·经典配色'},
+    ]
+  },
+  'light-creative': {
+    label:'浅色·创意/生活',
+    items:[
+      {id:'xiaohongshu-white',name:'Xiaohongshu White',vibe:'小红书白底·柔和留白·生活感'},
+      {id:'magazine-bold',name:'Magazine Bold',vibe:'粗体大字·杂志排版·视觉冲击'},
+      {id:'editorial-serif',name:'Editorial Serif',vibe:'衬线字体·书卷气·典雅'},
+      {id:'soft-pastel',name:'Soft Pastel',vibe:'马卡龙色调·柔软·治愈'},
+      {id:'arctic-cool',name:'Arctic Cool',vibe:'冰蓝清凉·清爽·北欧'},
+      {id:'sunset-warm',name:'Sunset Warm',vibe:'日落暖橙·温馨·自然'},
+      {id:'catppuccin-latte',name:'Catppuccin Latte',vibe:'奶咖色调·温暖·日常'},
+      {id:'japanese-minimal',name:'Japanese Minimal',vibe:'日式极简·侘寂·禅意'},
+    ]
+  },
+  'special': {
+    label:'特殊·个性/实验',
+    items:[
+      {id:'neo-brutalism',name:'Neo Brutalism',vibe:'粗边框重阴影·反精致·宣言'},
+      {id:'blueprint',name:'Blueprint',vibe:'蓝底白线·工程图纸·技术感'},
+      {id:'glassmorphism',name:'Glassmorphism',vibe:'毛玻璃质感·半透层叠·轻盈'},
+      {id:'aurora',name:'Aurora',vibe:'极光渐变·流动色彩·梦幻'},
+      {id:'memphis-pop',name:'Memphis Pop',vibe:'孟菲斯波普·几何撞色·80年代'},
+      {id:'rainbow-gradient',name:'Rainbow Gradient',vibe:'彩虹渐变·炫彩·活力'},
+      {id:'bauhaus',name:'Bauhaus',vibe:'包豪斯红白·几何·功能主义'},
+      {id:'midcentury',name:'Midcentury',vibe:'中古暖橙·五十年代·怀旧'},
+    ]
+  },
+};
+
+const gallery = document.getElementById('gallery');
+Object.entries(themes).forEach(([key,cat]) => {
+  const div = document.createElement('div');
+  div.className = 'category';
+  div.id = key;
+  div.innerHTML = '<h2>'+cat.label+' <span style="font-weight:400;color:var(--text2);font-size:13px">('+cat.items.length+'个)</span></h2><div class="grid"></div>';
+  gallery.appendChild(div);
+
+  const grid = div.querySelector('.grid');
+  cat.items.forEach(t => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.onclick = () => selectTheme(t.id, card);
+    card.innerHTML =
+      '<div class="card-preview pv-'+t.id+'">'+t.name+'</div>'+
+      '<div class="card-info"><div class="card-name">'+t.name+'</div><div class="card-vibe">'+t.vibe+'</div></div>';
+    grid.appendChild(card);
+  });
+});
+
+let selected = null;
+function selectTheme(id, cardEl) {
+  selected = id;
+  document.querySelectorAll('.card').forEach(c=>c.classList.remove('active'));
+  cardEl.classList.add('active');
+  document.getElementById('selBar').classList.add('show');
+  document.getElementById('selName').textContent = id;
+}
+function confirmSelection() {
+  if (!selected) return;
+  alert('已选：'+selected);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/DeanSolutionsite/video-demo-kit/outline-schema.json",
+  "title": "Video Demo Outline",
+  "description": "产品演示视频大纲 JSON Schema。定义 cover / pain / overview / detail / business / closing 六种段落类型。",
+  "type": "object",
+  "required": ["title", "segments"],
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "产品/方案名称，出现在视频封面"
+    },
+    "outputFile": {
+      "type": "string",
+      "description": "输出 MP4 文件名（不含扩展名）。默认使用 title 的英文 slug"
+    },
+    "totalDuration": {
+      "type": "number",
+      "description": "视频总时长（秒）。由各 segment duration 求和得出"
+    },
+    "segments": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 20,
+      "description": "段落列表。建议至少包含 cover + overview + closing",
+      "items": {
+        "oneOf": [
+          { "$ref": "#/definitions/cover" },
+          { "$ref": "#/definitions/pain" },
+          { "$ref": "#/definitions/overview" },
+          { "$ref": "#/definitions/detail" },
+          { "$ref": "#/definitions/business" },
+          { "$ref": "#/definitions/closing" }
+        ]
+      }
+    }
+  },
+  "definitions": {
+    "cover": {
+      "title": "封面",
+      "type": "object",
+      "required": ["type", "narration", "duration"],
+      "properties": {
+        "type": { "const": "cover" },
+        "narration": { "type": "string", "maxLength": 60, "description": "配音文本，建议15-30字" },
+        "duration": { "type": "number", "minimum": 3, "maximum": 8, "default": 4 }
+      }
+    },
+    "pain": {
+      "title": "痛点/背景",
+      "type": "object",
+      "required": ["type", "narration", "duration", "title"],
+      "properties": {
+        "type": { "const": "pain" },
+        "narration": { "type": "string", "maxLength": 80 },
+        "duration": { "type": "number", "minimum": 4, "maximum": 10, "default": 6 },
+        "title": { "type": "string", "description": "痛点标题" },
+        "stats": {
+          "type": "array", "minItems": 1, "maxItems": 4,
+          "items": {
+            "type": "object",
+            "required": ["value", "label"],
+            "properties": {
+              "value": { "type": "string", "description": "数据值，如 78%" },
+              "label": { "type": "string", "maxLength": 30, "description": "数据说明" }
+            }
+          }
+        }
+      }
+    },
+    "overview": {
+      "title": "方案概述",
+      "type": "object",
+      "required": ["type", "narration", "duration", "title", "cards"],
+      "properties": {
+        "type": { "const": "overview" },
+        "narration": { "type": "string", "maxLength": 100 },
+        "duration": { "type": "number", "minimum": 5, "maximum": 12 },
+        "title": { "type": "string" },
+        "cards": {
+          "type": "array", "minItems": 2, "maxItems": 4,
+          "items": {
+            "type": "object",
+            "required": ["icon", "title", "desc", "tag"],
+            "properties": {
+              "icon": { "type": "string", "maxLength": 4, "description": "emoji 图标" },
+              "title": { "type": "string", "maxLength": 20 },
+              "desc": { "type": "string", "maxLength": 60 },
+              "tag": { "type": "string", "maxLength": 10 },
+              "color": { "enum": ["blue", "gold", "purple"], "default": "blue" }
+            }
+          }
+        }
+      }
+    },
+    "detail": {
+      "title": "模块详解",
+      "type": "object",
+      "required": ["type", "narration", "duration", "title"],
+      "properties": {
+        "type": { "const": "detail" },
+        "narration": { "type": "string", "maxLength": 100 },
+        "duration": { "type": "number", "minimum": 5, "maximum": 12 },
+        "kicker": { "type": "string", "maxLength": 30, "description": "小标题，如 System 01 · 模块名" },
+        "title": { "type": "string", "maxLength": 40 },
+        "desc": { "type": "string", "maxLength": 120 },
+        "tags": { "type": "array", "minItems": 2, "maxItems": 6, "items": { "type": "string", "maxLength": 10 } },
+        "accentColor": { "enum": ["blue", "gold", "purple"], "default": "blue" },
+        "flowSteps": { "type": "array", "minItems": 1, "maxItems": 5, "items": { "type": "string", "maxLength": 20 } }
+      }
+    },
+    "business": {
+      "title": "商业模式/价值",
+      "type": "object",
+      "required": ["type", "narration", "duration", "title"],
+      "properties": {
+        "type": { "const": "business" },
+        "narration": { "type": "string", "maxLength": 80 },
+        "duration": { "type": "number", "minimum": 5, "maximum": 12 },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string", "maxLength": 60 },
+        "steps": {
+          "type": "array", "minItems": 2, "maxItems": 4,
+          "items": {
+            "type": "object",
+            "required": ["num", "title", "desc"],
+            "properties": {
+              "num": { "type": "string", "maxLength": 3 },
+              "title": { "type": "string", "maxLength": 15 },
+              "desc": { "type": "string", "maxLength": 30 }
+            }
+          }
+        },
+        "advantages": { "type": "array", "maxItems": 5, "items": { "type": "string", "maxLength": 30 } }
+      }
+    },
+    "closing": {
+      "title": "结尾",
+      "type": "object",
+      "required": ["type", "narration", "duration", "title"],
+      "properties": {
+        "type": { "const": "closing" },
+        "narration": { "type": "string", "maxLength": 50 },
+        "duration": { "type": "number", "minimum": 3, "maximum": 8, "default": 5 },
+        "title": { "type": "string", "maxLength": 40 },
+        "subtitle": { "type": "string", "maxLength": 60 },
+        "tags": { "type": "array", "maxItems": 5, "items": { "type": "string", "maxLength": 15 } }
+      }
+    }
+  }
+}

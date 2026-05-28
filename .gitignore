@@ -1,0 +1,8 @@
+node_modules/
+.render-tmp/
+.frames/
+*.mp4
+*.webm
+.env
+.DS_Store
+Thumbs.db

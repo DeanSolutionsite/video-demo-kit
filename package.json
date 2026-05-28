@@ -1,0 +1,22 @@
+{
+  "name": "video-demo-kit",
+  "version": "1.0.0",
+  "description": "Agent-native product demo video generator. HTML + TTS + FFmpeg → MP4, all local, zero API cost.",
+  "keywords": ["video", "mp4", "agent", "tts", "ffmpeg", "demo", "presentation", "ai-agent", "html-to-video"],
+  "author": "OpenHanako",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DeanSolutionsite/video-demo-kit"
+  },
+  "scripts": {
+    "validate": "node validate-outline.js",
+    "render": "node render-tts.js"
+  },
+  "dependencies": {
+    "puppeteer-core": "^25.1.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

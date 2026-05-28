@@ -1,0 +1,102 @@
+{
+  "$schema": "视频产品演示大纲模板 v1.0",
+  "title": "【产品名称】- 演示视频",
+  "outputFile": "输出文件名（不含扩展名）",
+  "totalDuration": 50,
+  "segments": [
+    {
+      "type": "cover",
+      "label": "封面",
+      "note": "产品名称+一句话定位+3个关键词标签",
+      "narration": "配音文本。建议15-30字，4秒左右。",
+      "duration": 4
+    },
+    {
+      "type": "pain",
+      "label": "痛点/背景",
+      "note": "问题陈述+数据支撑。stat1/stat2 为两个数据卡片（数值+说明）",
+      "narration": "先描述行业现状，再点出核心痛点。",
+      "duration": 6,
+      "title": "痛点标题（如：零售不缺工具，缺的是XX能力）",
+      "stats": [
+        {"value":"78%","label":"数据说明一"},
+        {"value":"63%","label":"数据说明二"}
+      ]
+    },
+    {
+      "type": "overview",
+      "label": "方案概述",
+      "note": "3个核心模块/系统的卡片展示。每个卡片有图标、标题、描述、标签",
+      "narration": "介绍整体方案结构。三大模块各一句话。",
+      "duration": 7,
+      "title": "方案标题（如：三大子系统协同作战）",
+      "cards": [
+        {"icon":"🏬","title":"模块一","desc":"功能描述","tag":"标签","color":"blue"},
+        {"icon":"📋","title":"模块二","desc":"功能描述","tag":"标签","color":"gold"},
+        {"icon":"🌐","title":"模块三","desc":"功能描述","tag":"标签","color":"purple"}
+      ]
+    },
+    {
+      "type": "detail",
+      "label": "模块一详解",
+      "note": "左右分栏：左边文字+功能标签，右边流程图/方法论卡片",
+      "narration": "详细介绍第一个模块的功能和价值。30-50字。",
+      "duration": 7,
+      "title": "让XX更XX",
+      "kicker": "System 01 · 模块名称",
+      "desc": "功能详细描述文字，说明具体能做什么、解决什么问题。",
+      "tags": ["功能A","功能B","功能C","功能D"],
+      "accentColor": "blue",
+      "flowSteps": ["步骤一","步骤二","步骤三","核心产出"]
+    },
+    {
+      "type": "detail",
+      "label": "模块二详解",
+      "narration": "详细介绍第二个模块。30-50字。",
+      "duration": 7,
+      "title": "接住每一个XX",
+      "kicker": "System 02 · 模块名称",
+      "desc": "功能详细描述。",
+      "tags": ["功能A","功能B","功能C","功能D"],
+      "accentColor": "gold",
+      "flowSteps": ["步骤一","步骤二","步骤三","核心产出"]
+    },
+    {
+      "type": "detail",
+      "label": "模块三详解",
+      "narration": "详细介绍第三个模块。30-50字。",
+      "duration": 7,
+      "title": "把XX引到线下",
+      "kicker": "System 03 · 模块名称",
+      "desc": "功能详细描述。",
+      "tags": ["功能A","功能B","功能C"],
+      "accentColor": "purple",
+      "flowSteps": ["步骤一","步骤二","核心产出"]
+    },
+    {
+      "type": "business",
+      "label": "商业模式/价值",
+      "note": "3步流程卡片+底部优势标签",
+      "narration": "介绍商业模式的独特性。20-35字。",
+      "duration": 7,
+      "title": "商业模式标题（如：客流对赌分成）",
+      "subtitle": "核心主张一句话",
+      "steps": [
+        {"num":"01","title":"第一步","desc":"说明"},
+        {"num":"02","title":"第二步","desc":"说明"},
+        {"num":"03","title":"第三步","desc":"说明"}
+      ],
+      "advantages": ["优势一","优势二","优势三"]
+    },
+    {
+      "type": "closing",
+      "label": "结尾",
+      "note": "核心口号+总结+关键词标签",
+      "narration": "总结性的配音。15-25字。",
+      "duration": 5,
+      "title": "核心口号（如：更多客流，更多成单）",
+      "subtitle": "一句话总结",
+      "tags": ["关键词1","关键词2","关键词3"]
+    }
+  ]
+}

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8">
+<style>
+/* ===== Theme: Tokyo Night (replace with any theme from video-styles/themes/) ===== */
+:root{
+  --bg:#1a1b26;--surface:#24283b;--surface-2:#2f334d;
+  --border:rgba(192,202,245,.12);--border-strong:rgba(192,202,245,.22);
+  --text-1:#c0caf5;--text-2:#a9b1d6;--text-3:#565f89;
+  --accent:#7aa2f7;--accent-2:#bb9af7;--accent-3:#7dcfff;
+  --good:#9ece6a;--warn:#e0af68;--bad:#f7768e;
+  --grad:linear-gradient(135deg,#7aa2f7,#bb9af7 55%,#f7768e);
+  --radius:14px;--radius-sm:10px;--radius-lg:22px;
+  --shadow:0 10px 30px rgba(0,0,0,.45);
+  --font:'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif;
+  --blue:#4a9eff;--gold:#f0a500;--purple:#b347ea;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{
+  margin:0;padding:0;width:1920px;height:1080px;
+  background:var(--bg);color:var(--text-1);
+  font-family:var(--font);line-height:1.55;
+  -webkit-font-smoothing:antialiased;overflow:hidden;letter-spacing:-.01em;
+}
+.bg-dots{position:absolute;inset:0;background-image:radial-gradient(rgba(192,202,245,.05) 1px,transparent 1px);background-size:48px 48px}
+.bg-glow{position:absolute;inset:0;background:radial-gradient(ellipse 55% 45% at 50% 42%,rgba(122,162,247,.06) 0%,transparent 70%)}
+.bg-vignette{position:absolute;inset:0;background:radial-gradient(ellipse 75% 65% at 50% 50%,transparent 0%,rgba(26,27,38,.5) 100%)}
+
+.kicker{font-size:15px;font-weight:600;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.h1{font-size:72px;line-height:1.08;font-weight:800;letter-spacing:-.03em;margin:0 0 16px}
+.h2{font-size:48px;line-height:1.12;font-weight:700;letter-spacing:-.02em;margin:0 0 14px}
+.h3{font-size:28px;font-weight:600;margin:0 0 8px}
+.lede{font-size:22px;color:var(--text-2);font-weight:300;max-width:56ch;line-height:1.6}
+.gradient-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.dim{color:var(--text-2)}.dim2{color:var(--text-3)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:30px 28px;box-shadow:var(--shadow)}
+.tag{display:inline-block;padding:4px 14px;border-radius:14px;font-size:13px;font-weight:600;letter-spacing:.04em}
+.pill{display:inline-block;padding:6px 18px;border-radius:20px;font-size:13px;font-weight:600;background:var(--surface-2);color:var(--text-2);border:1px solid var(--border)}
+.row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 140px;opacity:0}
+.subtitle-bar{position:absolute;bottom:72px;left:50%;transform:translateX(-50%);text-align:center;width:80%;max-width:1200px;opacity:0}
+.subtitle-text{font-size:28px;font-weight:500;color:var(--text-1);text-shadow:0 2px 12px rgba(0,0,0,.6);background:rgba(26,27,38,.75);display:inline-block;padding:10px 28px;border-radius:var(--radius-sm);line-height:1.5}
+.stat-number{font-size:64px;font-weight:900;line-height:1}
+.stat-label{font-size:16px;color:var(--text-3);margin-top:4px}
+</style>
+</head>
+<body>
+<div class="bg-dots"></div><div class="bg-glow"></div><div class="bg-vignette"></div>
+
+<!-- SCENE 0: Cover -->
+<div id="s0" class="scene"><div style="text-align:center">
+  <p class="kicker">Product Demo · v1.0</p>
+  <h1 class="h1"><span class="gradient-text">产品名称</span></h1>
+  <p class="lede" style="text-align:center;margin:12px auto 24px">一句话核心定位，简洁有力</p>
+  <div class="row" style="justify-content:center">
+    <span class="pill">标签一</span><span class="pill">标签二</span><span class="pill">标签三</span>
+  </div>
+</div></div>
+
+<!-- SCENE 1: Pain -->
+<div id="s1" class="scene"><p class="kicker">The Problem</p>
+  <h2 class="h2" style="text-align:center">行业不缺<span style="color:var(--bad)">工具</span>，<br>缺的是<span class="gradient-text">核心能力</span></h2>
+  <div class="grid2" style="margin-top:28px;max-width:1000px">
+    <div class="card" style="text-align:center"><div class="stat-number" style="color:var(--bad)">78%</div><div class="stat-label">数据说明一</div></div>
+    <div class="card" style="text-align:center"><div class="stat-number" style="color:var(--warn)">63%</div><div class="stat-label">数据说明二</div></div>
+  </div>
+</div>
+
+<!-- SCENE 2: Overview -->
+<div id="s2" class="scene"><p class="kicker">The Solution</p>
+  <h2 class="h2" style="text-align:center">三大<span class="gradient-text">核心</span>模块</h2>
+  <div class="grid3" style="margin-top:24px;max-width:1350px">
+    <div class="card" style="border-top:3px solid var(--blue)"><div style="font-size:36px;margin-bottom:8px">🏬</div><h3>模块一</h3><p class="dim">功能描述<br>核心价值阐述</p><div class="tag" style="background:rgba(74,158,255,.12);color:var(--blue);margin-top:10px">标签</div></div>
+    <div class="card" style="border-top:3px solid var(--gold)"><div style="font-size:36px;margin-bottom:8px">📋</div><h3>模块二</h3><p class="dim">功能描述<br>核心价值阐述</p><div class="tag" style="background:rgba(240,165,0,.12);color:var(--gold);margin-top:10px">标签</div></div>
+    <div class="card" style="border-top:3px solid var(--purple)"><div style="font-size:36px;margin-bottom:8px">🌐</div><h3>模块三</h3><p class="dim">功能描述<br>核心价值阐述</p><div class="tag" style="background:rgba(179,71,234,.12);color:var(--purple);margin-top:10px">标签</div></div>
+  </div>
+</div>
+
+<!-- SCENE 3-5: Detail pages -->
+<div id="s3" class="scene"><p class="kicker">System 01 · 模块一</p>
+  <div class="grid2" style="max-width:1200px;align-items:center">
+    <div><h2 class="h2">核心功能<br><span style="color:var(--blue)">详细展开</span></h2><p class="lede" style="margin-bottom:18px">详细的功能描述文字。说明这个模块具体能做什么、解决什么问题、带来什么价值。</p><div class="row"><span class="tag" style="background:rgba(74,158,255,.12);color:var(--blue)">功能A</span><span class="tag" style="background:rgba(74,158,255,.12);color:var(--blue)">功能B</span><span class="tag" style="background:rgba(74,158,255,.12);color:var(--blue)">功能C</span></div></div>
+    <div class="card" style="text-align:center;padding:40px"><div style="font-size:18px;color:var(--text-3);margin-bottom:8px">核心方法论</div><div style="font-size:20px;color:var(--text-2);line-height:1.8">输入数据<br><span style="font-size:28px">↓</span><br>处理步骤<br><span style="font-size:28px">↓</span><br><span style="color:var(--blue);font-weight:700">核心产出</span></div></div>
+  </div>
+</div>
+
+<div id="s4" class="scene"><p class="kicker">System 02 · 模块二</p>
+  <div class="grid2" style="max-width:1200px;align-items:center">
+    <div><h2 class="h2">高效<span style="color:var(--gold)">运转</span></h2><p class="lede" style="margin-bottom:18px">第二个模块的详细描述。聚焦日常运营效率的提升。</p><div class="row"><span class="tag" style="background:rgba(240,165,0,.12);color:var(--gold)">功能A</span><span class="tag" style="background:rgba(240,165,0,.12);color:var(--gold)">功能B</span><span class="tag" style="background:rgba(240,165,0,.12);color:var(--gold)">功能C</span></div></div>
+    <div class="card" style="text-align:center;padding:40px"><div style="font-size:18px;color:var(--text-3);margin-bottom:8px">设计原则</div><div style="font-size:22px;color:var(--gold);font-weight:700;margin-bottom:8px">⚡ 轻量实用</div><div style="font-size:18px;color:var(--text-2);line-height:1.7">不替代现有系统<br>专注核心场景<br>补齐传统方案的短板</div></div>
+  </div>
+</div>
+
+<div id="s5" class="scene"><p class="kicker">System 03 · 模块三</p>
+  <div class="grid2" style="max-width:1200px;align-items:center">
+    <div><h2 class="h2">全域<span style="color:var(--purple)">连接</span></h2><p class="lede" style="margin-bottom:18px">第三个模块的详细描述。打通线上线下，扩大影响力。</p><div class="row"><span class="tag" style="background:rgba(179,71,234,.12);color:var(--purple)">功能A</span><span class="tag" style="background:rgba(179,71,234,.12);color:var(--purple)">功能B</span><span class="tag" style="background:rgba(179,71,234,.12);color:var(--purple)">功能C</span></div></div>
+    <div class="card" style="text-align:center;padding:40px"><div style="font-size:18px;color:var(--text-3);margin-bottom:8px">核心目标</div><div style="font-size:18px;color:var(--text-2);line-height:1.8">当用户搜索<br><span style="color:var(--purple);font-weight:600">「关键词」</span><br>你的产品<br><span style="color:var(--accent);font-weight:700">出现在结果里</span></div></div>
+  </div>
+</div>
+
+<!-- SCENE 6: Business Model -->
+<div id="s6" class="scene"><p class="kicker">Business Model</p>
+  <h2 class="h2" style="text-align:center">创新<span class="gradient-text">模式</span></h2>
+  <p class="lede" style="text-align:center;margin-bottom:28px">核心主张，一句话打动对方</p>
+  <div class="grid3" style="max-width:1200px">
+    <div class="card" style="text-align:center;border-top:3px solid var(--accent)"><div style="font-size:42px;margin-bottom:8px">01</div><h3>第一步</h3><p class="dim">步骤说明</p></div>
+    <div class="card" style="text-align:center;border-top:3px solid var(--accent-2)"><div style="font-size:42px;margin-bottom:8px">02</div><h3>第二步</h3><p class="dim">步骤说明</p></div>
+    <div class="card" style="text-align:center;border-top:3px solid var(--accent-3)"><div style="font-size:42px;margin-bottom:8px">03</div><h3>第三步</h3><p class="dim">步骤说明</p></div>
+  </div>
+  <div style="margin-top:20px;display:flex;gap:32px;font-size:16px;color:var(--text-3)"><span>✓ 优势一</span><span>✓ 优势二</span><span>✓ 优势三</span></div>
+</div>
+
+<!-- SCENE 7: Closing -->
+<div id="s7" class="scene"><div style="text-align:center">
+  <p class="kicker">The Bottom Line</p>
+  <h1 class="h1" style="font-size:78px"><span class="gradient-text">核心口号</span></h1>
+  <p class="lede" style="text-align:center;margin:14px auto 28px">一句话总结，留下印象</p>
+  <div class="row" style="justify-content:center"><span class="pill">关键词</span><span class="pill">关键词</span><span class="pill">关键词</span></div>
+  <p class="dim2" style="margin-top:32px;font-size:14px">模块一 · 模块二 · 模块三</p>
+</div></div>
+
+<!-- Subtitle -->
+<div id="subtitle" class="subtitle-bar"><div class="subtitle-text" id="subtitleText"></div></div>
+
+<!-- Narration data (edit these to match your content) -->
+<script id="narration" type="application/json">
+[
+  {"text":"产品名称，一句话核心定位。","start":0,"end":4},
+  {"text":"行业不缺工具，真正缺的是核心能力。","start":4,"end":10},
+  {"text":"三大核心模块协同作战。模块一做什么，模块二做什么，模块三做什么。","start":10,"end":17},
+  {"text":"模块一详细介绍。覆盖全生命周期，基于数据驱动，持续优化。","start":17,"end":24},
+  {"text":"模块二聚焦高效运转。智能管理、流程优化，让日常运营更顺畅。","start":24,"end":31},
+  {"text":"模块三打通全域连接。多平台覆盖，实时监控，扩大线上影响力。","start":31,"end":38},
+  {"text":"创新商业模式。不涨不收费，数据透明可验证，零风险试用。","start":38,"end":45},
+  {"text":"产品名称，核心口号。让每一个客户都满意。","start":45,"end":50}
+]
+</script>
+
+<script>
+function easeOutExpo(t){return t>=1?1:1-Math.pow(2,-10*t)}
+function easeOutBack(t){const c=1.70158;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)}
+function easeInCubic(t){return t*t*t}
+function clamp(v,min,max){return Math.max(min,Math.min(max,v))}
+function lerp(a,b,t){return a+(b-a)*t}
+
+const D=50;
+const scenes=[document.getElementById('s0'),document.getElementById('s1'),document.getElementById('s2'),document.getElementById('s3'),document.getElementById('s4'),document.getElementById('s5'),document.getElementById('s6'),document.getElementById('s7')];
+const subtitle=document.getElementById('subtitle');
+const subtitleText=document.getElementById('subtitleText');
+const narration=JSON.parse(document.getElementById('narration').textContent);
+
+const sceneMap=[
+  {el:scenes[0],start:0,end:4.5},
+  {el:scenes[1],start:4.5,end:10.5},
+  {el:scenes[2],start:10.5,end:17.5},
+  {el:scenes[3],start:17.5,end:24.5},
+  {el:scenes[4],start:24.5,end:31.5},
+  {el:scenes[5],start:31.5,end:38.5},
+  {el:scenes[6],start:38.5,end:45.5},
+  {el:scenes[7],start:45.5,end:50.5},
+];
+const allCards=document.querySelectorAll('.card');
+allCards.forEach(c=>{c.style.opacity='0';c.style.transform='translateY(40px)'});
+
+scenes[0].style.opacity='1';
+scenes.forEach((s,i)=>{if(i>0)s.style.transition='opacity .15s ease'});
+
+const sceneInternals=sceneMap.map(s=>({
+  el:s.el,cards:s.el.querySelectorAll('.card'),start:s.start,end:s.end
+}));
+
+function seek(t){
+  const T=clamp(t,0,D);
+  document.body.style.opacity=clamp(T/.3,0,1)*clamp((D-T)/.5,0,1);
+
+  sceneMap.forEach(s=>{s.el.style.opacity=(T>=s.start&&T<s.end)?'1':'0'});
+
+  sceneInternals.forEach(si=>{
+    if(T>=si.start&&T<si.end){
+      const lt=T-si.start;
+      si.cards.forEach((c,i)=>{const ct=clamp((lt-.2-i*.3)/.5,0,1);c.style.opacity=clamp(ct*2,0,1);c.style.transform=`translateY(${lerp(40,0,easeOutBack(ct))}px)`});
+    }else{
+      si.cards.forEach(c=>{c.style.opacity='0';c.style.transform='translateY(40px)'});
+    }
+  });
+
+  if(T<4.5){const st=clamp(T/1.5,0,1);const inner=scenes[0].querySelector('div');inner.style.opacity=easeInCubic(st);inner.style.transform=`scale(${lerp(.7,1,easeOutBack(clamp(st,0,1)))})`;}
+  if(T>=45.5){const st=clamp((T-45.5)/1.5,0,1);const inner=scenes[7].querySelector('div');inner.style.opacity=easeInCubic(st);inner.style.transform=`scale(${lerp(.8,1,easeOutBack(clamp(st,0,1)))})`;}
+
+  let ct='';
+  for(const seg of narration){if(T>=seg.start-.1&&T<seg.end+.1){ct=seg.text;break}}
+  subtitle.style.opacity=ct?'1':'0';
+  if(ct)subtitleText.textContent=ct;
+}
+
+window.__seekTo=seek;
+seek(0);
+if(!navigator.webdriver){(function l(){const t=(performance.now()-(window._start||performance.now()))/1000;window._start=window._start||performance.now();seek(t);if(t<D+.5)requestAnimationFrame(l)})();}
+</script>
+</body>
+</html>
